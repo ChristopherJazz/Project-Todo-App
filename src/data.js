@@ -9,3 +9,7 @@ export let activeProject = projects[0];
 export function setActiveProject(project) {
   activeProject = project;
 }
+
+export function getActiveProject() {
+  return activeProject;
+}

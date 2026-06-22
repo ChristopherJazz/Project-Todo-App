@@ -3,6 +3,7 @@ import {
   activeProject,
   setActiveProject,
 } from "../data";
+import { renderTasks } from "./renderTasks";
 
 export function renderProjects() {
   const projectList = document.querySelector(".project-list");
@@ -22,6 +23,7 @@ export function renderProjects() {
       setActiveProject(project);
 
       renderProjects();
+      renderTasks();
     });
 
     projectList.appendChild(projectItem);

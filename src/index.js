@@ -1,7 +1,12 @@
 import "./styles.css";
-import { projects } from "./data";
+
+import { projects, getActiveProject } from "./data";
 import { createProject } from "./project";
+import { createTask } from "./task";
+
 import { renderProjects } from "./components/renderProjects";
+import { renderTasks } from "./components/renderTasks";
+import { getActiveProject } from "./data";
 
 const content = document.createElement("div");
 
@@ -14,19 +19,32 @@ content.innerHTML = `
 
   <aside class="sidebar">
     <h2>Projects</h2>
+
     <ul class="project-list"></ul>
-    <button id="add-project-btn">+ Project</button>
+
+    <button id="add-project-btn">
+      + Project
+    </button>
   </aside>
 
   <main class="tasks">
-    <h2>Tasks</h2>
+    <h2 class="project-title"></h2>
+
+    <ul class="task-list"></ul>
+
+    <button id="add-task-btn">
+      + Task
+    </button>
   </main>
 `;
 
 document.body.appendChild(content);
 
+// Initial render
 renderProjects();
+renderTasks();
 
+// Add Project
 const addProjectBtn = document.querySelector("#add-project-btn");
 
 addProjectBtn.addEventListener("click", () => {
@@ -34,9 +52,22 @@ addProjectBtn.addEventListener("click", () => {
 
   if (!title) return;
 
-  const newProject = createProject(title);
-
-  projects.push(newProject);
+  projects.push(createProject(title));
 
   renderProjects();
+});
+
+// Add Task
+const addTaskBtn = document.querySelector("#add-task-btn");
+
+addTaskBtn.addEventListener("click", () => {
+  const title = prompt("Task name:");
+
+  if (!title) return;
+
+  getActiveProject().tasks.push(
+    createTask(title)
+  );
+
+  renderTasks();
 });
