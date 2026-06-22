@@ -1,3 +1,5 @@
 import "./styles.css";
 
-console.log("Todo App Started");
+import { initializePage } from "./page";
+
+initializePage();
