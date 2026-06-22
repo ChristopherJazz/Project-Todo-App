@@ -10,10 +10,21 @@ export function renderTasks() {
 
   taskContainer.textContent = "";
 
-  activeProject.tasks.forEach((task) => {
+  activeProject.tasks.forEach((task, index) => {
     const taskItem = document.createElement("li");
 
-    taskItem.textContent = task.title;
+    const taskTitle = document.createElement("span");
+    taskTitle.textContent = task.title;
+
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+
+    deleteBtn.addEventListener("click", () => {
+      activeProject.tasks.splice(index, 1);
+      renderTasks();
+    });
+
+    taskItem.append(taskTitle, deleteBtn);
 
     taskContainer.appendChild(taskItem);
   });

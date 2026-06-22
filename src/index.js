@@ -6,7 +6,6 @@ import { createTask } from "./task";
 
 import { renderProjects } from "./components/renderProjects";
 import { renderTasks } from "./components/renderTasks";
-import { getActiveProject } from "./data";
 
 const content = document.createElement("div");
 

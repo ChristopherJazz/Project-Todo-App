@@ -1,8 +1,9 @@
 import {
   projects,
-  activeProject,
+  getActiveProject,
   setActiveProject,
 } from "../data";
+
 import { renderTasks } from "./renderTasks";
 
 export function renderProjects() {
@@ -13,18 +14,59 @@ export function renderProjects() {
   projects.forEach((project) => {
     const projectItem = document.createElement("li");
 
-    projectItem.textContent = project.title;
+    const projectTitle = document.createElement("span");
+    projectTitle.textContent = project.title;
 
-    if (project === activeProject) {
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+
+    // Highlight active project
+    if (project === getActiveProject()) {
       projectItem.classList.add("active-project");
     }
 
+    // Select project
     projectItem.addEventListener("click", () => {
       setActiveProject(project);
 
       renderProjects();
       renderTasks();
     });
+
+    // Delete project
+    deleteBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      // Prevent deleting the last project
+      if (projects.length === 1) {
+        alert("At least one project must exist.");
+        return;
+      }
+
+      const confirmed = confirm(
+        `Delete "${project.title}"?`
+      );
+
+      if (!confirmed) return;
+
+      const index = projects.indexOf(project);
+
+      // If deleting active project,
+      // switch to another project first
+      if (project === getActiveProject()) {
+        const newActiveProject =
+          projects[index === 0 ? 1 : 0];
+
+        setActiveProject(newActiveProject);
+      }
+
+      projects.splice(index, 1);
+
+      renderProjects();
+      renderTasks();
+    });
+
+    projectItem.append(projectTitle, deleteBtn);
 
     projectList.appendChild(projectItem);
   });
