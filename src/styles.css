@@ -24,3 +24,14 @@ body {
 .tasks {
   padding: 1rem;
 }
+
+.project-list li {
+  cursor: pointer;
+  padding: 0.5rem;
+  list-style: none;
+}
+
+.active-project {
+  background-color: #ddd;
+  border-radius: 6px;
+}

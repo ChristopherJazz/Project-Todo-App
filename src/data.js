@@ -1,7 +1,11 @@
 import { createProject } from "./project";
 
-const projects = [
+export const projects = [
   createProject("My Project"),
 ];
 
-export default projects;
+export let activeProject = projects[0];
+
+export function setActiveProject(project) {
+  activeProject = project;
+}

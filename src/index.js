@@ -1,4 +1,6 @@
 import "./styles.css";
+import { projects } from "./data";
+import { createProject } from "./project";
 import { renderProjects } from "./components/renderProjects";
 
 const content = document.createElement("div");
@@ -24,3 +26,17 @@ content.innerHTML = `
 document.body.appendChild(content);
 
 renderProjects();
+
+const addProjectBtn = document.querySelector("#add-project-btn");
+
+addProjectBtn.addEventListener("click", () => {
+  const title = prompt("Project name:");
+
+  if (!title) return;
+
+  const newProject = createProject(title);
+
+  projects.push(newProject);
+
+  renderProjects();
+});
