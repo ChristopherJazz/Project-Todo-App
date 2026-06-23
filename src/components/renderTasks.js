@@ -19,12 +19,28 @@ export function renderTasks() {
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
 
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
+
     deleteBtn.addEventListener("click", () => {
       activeProject.tasks.splice(index, 1);
       renderTasks();
     });
 
-    taskItem.append(taskTitle, deleteBtn);
+    editBtn.addEventListener("click", () => {
+    const newTitle = prompt(
+    "Edit task name:",
+    task.title
+  );
+
+  if (!newTitle) return;
+
+  task.title = newTitle;
+
+  renderTasks();
+});
+
+    taskItem.append(taskTitle, editBtn, deleteBtn);
 
     taskContainer.appendChild(taskItem);
   });

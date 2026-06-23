@@ -19,6 +19,9 @@ export function renderProjects() {
 
     const deleteBtn = document.createElement("button");
     deleteBtn.textContent = "Delete";
+    
+    const editBtn = document.createElement("button");
+    editBtn.textContent = "Edit";
 
     // Highlight active project
     if (project === getActiveProject()) {
@@ -61,12 +64,29 @@ export function renderProjects() {
       }
 
       projects.splice(index, 1);
+      
 
       renderProjects();
       renderTasks();
     });
 
-    projectItem.append(projectTitle, deleteBtn);
+      editBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+
+      const newTitle = prompt(
+      "Edit project name:",
+      project.title
+  );
+
+      if (!newTitle) return;
+
+      project.title = newTitle;
+
+      renderProjects();
+      renderTasks();
+});
+
+    projectItem.append(projectTitle, editBtn, deleteBtn);
 
     projectList.appendChild(projectItem);
   });

@@ -35,3 +35,16 @@ body {
   background-color: #ddd;
   border-radius: 6px;
 }
+
+.project-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  cursor: pointer;
+}
+
+.active-project {
+  background-color: #ddd;
+  border-radius: 6px;
+}
