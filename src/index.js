@@ -3,7 +3,7 @@ import "./styles.css";
 import { projects, getActiveProject } from "./data";
 import { createProject } from "./project";
 import { createTask } from "./task";
-
+import { saveProjects } from "./storage";
 import { renderProjects } from "./components/renderProjects";
 import { renderTasks } from "./components/renderTasks";
 
@@ -53,6 +53,8 @@ addProjectBtn.addEventListener("click", () => {
 
   projects.push(createProject(title));
 
+  saveProjects(projects);
+
   renderProjects();
 });
 
@@ -68,5 +70,7 @@ addTaskBtn.addEventListener("click", () => {
     createTask(title)
   );
 
+  saveProjects(projects);
+  
   renderTasks();
 });

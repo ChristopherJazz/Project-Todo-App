@@ -1,4 +1,5 @@
-import { getActiveProject } from "../data";
+import { getActiveProject, projects } from "../data";
+import { saveProjects } from "../storage";
 
 export function renderTasks() {
   const taskContainer = document.querySelector(".task-list");
@@ -16,31 +17,46 @@ export function renderTasks() {
     const taskTitle = document.createElement("span");
     taskTitle.textContent = task.title;
 
-    const deleteBtn = document.createElement("button");
-    deleteBtn.textContent = "Delete";
-
     const editBtn = document.createElement("button");
     editBtn.textContent = "Edit";
 
-    deleteBtn.addEventListener("click", () => {
-      activeProject.tasks.splice(index, 1);
+    const deleteBtn = document.createElement("button");
+    deleteBtn.textContent = "Delete";
+
+    editBtn.addEventListener("click", () => {
+      const newTitle = prompt(
+        "Edit task name:",
+        task.title
+      );
+
+      if (!newTitle) return;
+
+      task.title = newTitle;
+
+      saveProjects(projects);
+
       renderTasks();
     });
 
-    editBtn.addEventListener("click", () => {
-    const newTitle = prompt(
-    "Edit task name:",
-    task.title
-  );
+    deleteBtn.addEventListener("click", () => {
+      const confirmed = confirm(
+        `Delete "${task.title}"?`
+      );
 
-  if (!newTitle) return;
+      if (!confirmed) return;
 
-  task.title = newTitle;
+      activeProject.tasks.splice(index, 1);
 
-  renderTasks();
-});
+      saveProjects(projects);
 
-    taskItem.append(taskTitle, editBtn, deleteBtn);
+      renderTasks();
+    });
+
+    taskItem.append(
+      taskTitle,
+      editBtn,
+      deleteBtn
+    );
 
     taskContainer.appendChild(taskItem);
   });
